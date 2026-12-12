@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Для Фарах ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bad+Script&family=Marck+Script&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Bad Script', 'Marck Script', Georgia, cursive;
+      background: radial-gradient(circle at top, #2a1342 0%, #12081f 65%, #07030e 100%);
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .card {
+      display: none;
+      width: 100%;
+      max-width: 500px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 24px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .card.active {
+      display: block;
+    }
+
+    h1 {
+      font-family: 'Marck Script', 'Bad Script', Georgia, cursive;
+      font-size: 34px;
+      font-weight: 400;
+      margin-bottom: 12px;
+      color: #fdf4ff;
+    }
+
+    p {
+      font-size: 21px;
+      line-height: 1.5;
+      color: #f5e9ff;
+      margin-bottom: 18px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(0, 0, 0, 0.35);
+      color: #fff;
+      font-family: 'Bad Script', Georgia, cursive;
+      font-size: 20px;
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #ff4d8d, #9b5de5);
+      color: #fff;
+      font-family: 'Marck Script', 'Bad Script', Georgia, cursive;
+      font-size: 24px;
+      cursor: pointer;
+      margin-top: 6px;
+      touch-action: manipulation;
+    }
+
+    .hint {
+      font-size: 18px;
+      color: #e9d5ff;
+      margin-top: 10px;
+      min-height: 22px;
+    }
+
+    .envelope {
+      font-size: 64px;
+      cursor: pointer;
+      margin: 12px 0;
+      display: inline-block;
+      touch-action: manipulation;
+    }
+
+    .galaxy-box {
+      width: 100%;
+      height: 280px;
+      border-radius: 18px;
+      margin: 14px 0 18px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background:
+        radial-gradient(circle at 50% 50%, rgba(244, 114, 182, 0.45), rgba(139, 92, 246, 0.25) 45%, rgba(9, 4, 18, 0.95) 80%),
+        repeating-radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.14) 0 1px, transparent 1px 18px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .galaxy-stars {
+      font-size: 22px;
+      letter-spacing: 8px;
+      color: #fce7f3;
+      text-shadow: 0 0 16px #f472b6, 0 0 28px #a855f7;
+      padding: 0 14px;
+    }
+  </style>
+</head>
+<body>
+  <div id="step-pass" class="card active">
+    <h1>Секретный вход ✨</h1>
+    <p>Введи пароль, чтобы открыть сюрприз.</p>
+    <input id="pass-input" type="text" placeholder="Пароль..." autocomplete="off" />
+    <button id="pass-btn" type="button">Открыть</button>
+    <div id="pass-hint" class="hint">Подсказка: сюрприз</div>
+  </div>
+
+  <div id="step-env" class="card">
+    <h1>Конверт для тебя 💌</h1>
+    <p>Нажми на конверт, чтобы прочитать письмо.</p>
+    <div id="env-btn" class="envelope">✉️</div>
+  </div>
+
+  <div id="step-letter" class="card">
+    <h1>С днём рождения! 🌸</h1>
+    <p>Пусть каждый день дарит радость, тепло, яркие улыбки и исполнение самых заветных желаний.</p>
+    <button id="to-gal-btn" type="button">Дальше</button>
+  </div>
+
+  <div id="step-gal" class="card">
+    <h1>Звёздное небо ✨</h1>
+    <p>Нажми кнопку ниже, чтобы увидеть галактику.</p>
+    <button id="to-final-btn" type="button">Нажми!</button>
+  </div>
+
+  <div id="step-final" class="card">
+    <h1>С днём рождения, Фарах! 🌌</h1>
+    <div class="galaxy-box">
+      <div class="galaxy-stars">✦ ✧ ✨ ✦ ✧ ✨ ✦</div>
+    </div>
+    <p>Пусть в твоей жизни сияют самые яркие звёзды! ✨</p>
+  </div>
+
+  <script>
+    (function () {
+      var map = {
+        "#pass": "step-pass",
+        "#env": "step-env",
+        "#letter": "step-letter",
+        "#gal": "step-gal",
+        "#final": "step-final"
+      };
+
+      function applyHash() {
+        var hash = window.location.hash || "#pass";
+        var activeId = map[hash] || "step-pass";
+        var cards = document.querySelectorAll(".card");
+        for (var i = 0; i < cards.length; i++) {
+          cards[i].classList.remove("active");
+        }
+        var el = document.getElementById(activeId);
+        if (el) el.classList.add("active");
+      }
+
+      function goTo(hash) {
+        window.location.hash = hash;
+        applyHash();
+      }
+
+      window.addEventListener("hashchange", applyHash);
+      applyHash();
+
+      function handleOpen(e) {
+        if (e && e.preventDefault) e.preventDefault();
+        var inputEl = document.getElementById("pass-input");
+        var hintEl = document.getElementById("pass-hint");
+        var val = (inputEl && inputEl.value ? inputEl.value : "").trim().toLowerCase();
+        if (val === "сюрприз") {
+          if (hintEl) hintEl.textContent = "";
+          goTo("#env");
+        } else if (hintEl) {
+          hintEl.textContent = "Не тот пароль, напиши: сюрприз";
+        }
+      }
+
+      var passBtn = document.getElementById("pass-btn");
+      if (passBtn) {
+        passBtn.addEventListener("click", handleOpen);
+      }
+
+      var envBtn = document.getElementById("env-btn");
+      if (envBtn) {
+        envBtn.addEventListener("click", function () { goTo("#letter"); });
+      }
+
+      var toGalBtn = document.getElementById("to-gal-btn");
+      if (toGalBtn) {
+        toGalBtn.addEventListener("click", function () { goTo("#gal"); });
+      }
+
+      var toFinalBtn = document.getElementById("to-final-btn");
+      if (toFinalBtn) {
+        toFinalBtn.addEventListener("click", function () { goTo("#final"); });
+      }
+    })();
+  </script>
+</body>
+</html>
